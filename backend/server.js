@@ -1,0 +1,23 @@
+const express = require("express");
+const mongoose = require("mongoose");
+const cors = require("cors");
+require("dotenv").config();
+
+const authRoutes = require("./routes/auth");
+const eventRoutes = require("./routes/events");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.use("/api/auth", authRoutes);
+app.use("/api/events", eventRoutes);
+
+mongoose.connect(process.env.MONGO_URI, {
+  dbName: "evaldeskDB"
+})
+.then(() => console.log("MongoDB Connected"))
+.catch(err => console.log(err));
+
+app.listen(5000, () => console.log("Server running on 5000"));
